@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Лекция 09: Учебный кабинет. Разработка веб приложений.">
+<title>Лекция 09 · Учебный кабинет</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="grid-lines"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="scan"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+<a class="brand" href="#hero" aria-label="Лекция 09, в начало">
+<span class="brand-mark">09</span>
+<span class="brand-text"><b>WEB</b><span>Учебный кабинет</span></span>
+</a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+<nav class="nav-links" id="navLinks" aria-label="Разделы лекции">
+<a href="#hero" class="active" data-section="hero">Главная</a>
+<a href="#modules" data-section="modules">Модули</a>
+<a href="#activity" data-section="activity">Состояние</a>
+<a href="#flow" data-section="flow">Поток данных</a>
+<a href="#quiz" data-section="quiz">Тест</a>
+<a class="nav-cta" href="#summary" data-section="summary">Итоги</a>
+</nav>
+<div class="progress" id="progress"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Учебный кабинет · веб-разработка</span>
+<h1>Веб разработка <span class="grad-text">создай сайт</span></h1>
+<p class="lead">Лекции, видео и практика — всё в одном месте. <b>Выбери модуль и пройди занятие:</b> изучи материал, выполни задание и отметь прогресс — кабинет запомнит каждый шаг.</p>
+<div class="hero-actions">
+<a class="btn btn-p" href="#modules">Начать обучение <span aria-hidden="true">→</span></a>
+<a class="btn btn-g" href="#quiz">Проверить себя</a>
+</div>
+<div class="stats">
+<div class="stat"><b>7</b><span>модулей курса</span></div>
+<div class="stat"><b>10</b><span>занятий с практикой</span></div>
+<div class="stat"><b>5</b><span>вопросов в итоговом тесте</span></div>
+</div>
+</div>
+<div class="plan">
+<div class="plan-head"><b>Твой маршрут</b><span class="badge cyan">7 модулей</span></div>
+<span class="route-cap">Старт</span>
+<a class="route-stop" href="#modules" style="--c:#00d4ff"><span class="route-txt"><b>HTML и структура страницы</b><small>Разметка и элементы</small></span><span class="num">01</span></a>
+<a class="route-stop" href="#modules" style="--c:#3b82f6"><span class="route-txt"><b>Основы JavaScript</b><small>Переменные, типы и условия</small></span><span class="num">02</span></a>
+<a class="route-stop" href="#modules" style="--c:#ff2d95"><span class="route-txt"><b>Веб-разработка и публикация</b><small>Интернет, URL, хостинг, GitHub Pages</small></span><span class="num">03</span></a>
+<a class="route-stop" href="#modules" style="--c:#ffb020"><span class="route-txt"><b>API, JSON и Fetch</b><small>Обмен данными, заголовки, CORS</small></span><span class="num">04</span></a>
+<a class="route-stop" href="#modules" style="--c:#12e0b4"><span class="route-txt"><b>Обработка ошибок</b><small>Надёжные запросы и валидация</small></span><span class="num">05</span></a>
+<a class="route-stop" href="#modules" style="--c:#8bff2a"><span class="route-txt"><b>Компоненты интерфейса</b><small>Меню, формы, CSS, доступность</small></span><span class="num">06</span></a>
+<a class="route-stop" href="#modules" style="--c:#ff2d95"><span class="route-txt"><b>Заключение и рост</b><small>Планы и дальнейший путь</small></span><span class="num">07</span></a>
+<span class="route-cap fin">Финиш</span>
+<p class="plan-note"><b>Совет:</b> проходи занятия по порядку — каждый модуль опирается на предыдущий. Прогресс считается автоматически в разделе «Активность».</p>
+</div>
+</div>
+</section>
+
+<!-- МОДУЛИ -->
+<section id="modules" class="curriculum-section">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">01 · УЧЕБНАЯ ПРОГРАММА</span>
+      <h2>Твои <span class="grad-text">модули</span></h2>
+      <p class="lead">Нажми на модуль, чтобы открыть список занятий. Выбери занятие — появятся лекция, видео и практическое задание. Прочитанную лекцию можно отметить кнопкой «Прочитано», а выполненную практику — кнопкой в блоке задания.</p>
+    </div>
+
+    <div class="curriculum-layout reveal">
+      <div class="curr-sidebar" id="moduleList"></div>
+      <div class="curr-main">
+        <div class="content-card" id="lessonContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СОСТОЯНИЕ ОБУЧЕНИЯ -->
+<section id="activity">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">02 · МОЯ АКТИВНОСТЬ</span>
+      <h2>Состояние <span class="grad-text">обучения</span></h2>
+      <p class="lead">Здесь отображаются проценты выполнения практических заданий и прочитанных лекций, а также прогресс по каждому модулю. Каждое занятие состоит из двух действий: прочитать лекцию и выполнить практику — оба учитываются в процентах.</p>
+    </div>
+
+    <div class="state-board reveal">
+      <div class="state-main">
+        <span class="badge cyan">ОБЩИЙ ПРОГРЕСС</span>
+        <div class="state-ring-wrap">
+          <div class="state-ring" id="overallRing"></div>
+          <b class="state-ring-pct" id="overallPercent">0%</b>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Общий прогресс обучения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="overallBar"></i></div>
+        <p class="state-caption" id="overallCaption">Начни с первого занятия — прогресс появится здесь.</p>
+        <div class="state-chips">
+          <div class="state-chip"><b id="lectCount">0/10</b><span>лекций прочитано</span></div>
+          <div class="state-chip"><b id="practCount">0/10</b><span>практик выполнено</span></div>
+        </div>
+      </div>
+      <div class="state-tiles" id="progressRows"></div>
+    </div>
+
+    <div class="reset-card reveal">
+      <div>
+        <h3>Хочешь пройти курс с самого начала?</h3>
+        <p>Кнопка удалит отметки прочитанных лекций и выполненных практик, заметки и результат теста.</p>
+      </div>
+      <button class="reset-btn" id="resetProgress" type="button">↺ Начать всё заново</button>
+    </div>
+  </div>
+</section>
+
+<!-- ПОТОК ДАННЫХ · ДИАГРАММА -->
+<section id="flow">
+<div class="wrap">
+<div class="head reveal">
+<span class="eyebrow">03 · Визуализация данных</span>
+<h2>Поток <span class="grad-text">данных</span></h2>
+<p class="lead">Столбчатая диаграмма показывает активность по каждому модулю: сколько лекций прочитано и сколько практик выполнено. Данные обновляются автоматически после каждого действия.</p>
+</div>
+<div class="flow-card reveal">
+<span class="badge mag">DATA FLOW · ДИАГРАММА</span>
+<div class="flow-card-head">
+<h3 class="flow-title">Активность по модулям</h3>
+<span class="flow-total" id="flowTotal">0 из 20</span>
+</div>
+<div class="chart" id="flowChart" role="img" aria-label="Столбчатая диаграмма активности по модулям"></div>
+<p class="flow-note">Одна строка — один модуль. Насыщенная часть полосы — прочитанные лекции, полупрозрачная — выполненные практики. Полная полоса = все действия модуля.</p>
+</div>
+</div>
+</section>
+
+<!-- ИТОГИ -->
+<section id="summary">
+<div class="wrap">
+<div class="head reveal">
+<span class="eyebrow">04 · Результат обучения</span>
+<h2>Твои <span class="grad-text">итоги</span></h2>
+<p class="lead">Раздел собирает изученные темы, прочитанные лекции, выполненные практические работы и результаты тестирования.</p>
+</div>
+<div class="results-grid reveal">
+<div class="card hov sum-card">
+<span class="badge lime">МОЙ РЕЗУЛЬТАТ</span>
+<div class="sum-big" id="summaryPercent">0%</div>
+<h3 class="sum-title">Практические задания выполнены</h3>
+<p class="sum-note">Общий процент завершённых практик по всем занятиям.</p>
+<div class="sum-bar"><i id="summaryBar"></i></div>
+</div>
+<div class="card hov sum-card">
+<span class="badge cyan">ИЗУЧЕНО</span>
+<div class="sum-mid" id="summaryLessons">0 из 10 занятий</div>
+<p class="sum-note" id="summaryLessonsNote">Пока нет изученных занятий.</p>
+</div>
+<div class="card hov sum-card">
+<span class="badge mag">ТЕСТИРОВАНИЕ</span>
+<h3 class="sum-title" id="summaryQuizTitle">Тест ещё не пройден</h3>
+<p class="sum-note" id="summaryQuizNote">Ответь на вопросы по материалам лекций, чтобы увидеть результат.</p>
+<a class="btn btn-g" href="#quiz">Перейти к тесту →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ТЕСТ -->
+<section id="quiz">
+<div class="wrap">
+<div class="head reveal">
+<span class="eyebrow">05 · Проверка</span>
+<h2>Пять вопросов по основам веб приложения</h2>
+<p class="lead">Отвечайте — после выбора появится пояснение.</p>
+</div>
+<div class="quiz-shell reveal">
+<div class="quiz-top">
+<span class="quiz-count" id="quizCount">1 / 5</span>
+<div class="quiz-prog"><i id="quizProg"></i></div>
+</div>
+<div class="card quiz-card" id="quizCard"></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<p>Лекция 09 · Разработка веб приложений</p>
+<div class="foot-links">
+<a href="#modules" data-section="modules">Модули</a>
+<a href="#activity" data-section="activity">Состояние</a>
+<a href="#flow" data-section="flow">Поток</a>
+<a href="#quiz" data-section="quiz">Тест</a>
+</div>
+</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
